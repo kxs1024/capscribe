@@ -1,0 +1,838 @@
+import { ListView, ScrollView } from "std-widgets.slint";
+import { Caption, Card, DropDown, Failure, Field, Hint, Line, Look, Note, Progress, PushButton, Row, Sections, Segments, Shortcut, SwitchRow, Tick, WebLink } from "controls.slint";
+
+// All texts are English and inside @tr(...), their translations are in lang/. The name of the program is the same in every
+// language.
+
+export struct AppRow {
+    name: string,
+    // A site in a browser, not a program.
+    site: bool,
+    input: bool,
+    enter: bool,
+}
+
+// The state of a speech model on the disk.
+export enum ModelUse {
+    in-use,
+    idle,
+    // Its row stays for a while, otherwise a double click would delete the next one too.
+    deleted,
+    // The one for this version of the program is being downloaded. Until then the one of another version works.
+    updating,
+}
+
+export struct ModelRow {
+    // The languages it knows.
+    name: string,
+    // The same in three parts, if the dictation is in one of them. Otherwise all is in `before`.
+    before: string,
+    now: string,
+    after: string,
+    megabytes: int,
+    use: ModelUse,
+}
+
+export enum UpdateState {
+    // Nobody has asked, or it is not known.
+    idle,
+    checking,
+    // There is nothing newer.
+    latest,
+    available,
+    downloading,
+    // Downloaded, but not installed yet.
+    ready,
+}
+
+component ModelList inherits Card {
+    in property <[ModelRow]> models;
+    in property <int> update-percent;
+    callback delete(row: int);
+    // The list may change at any moment: the second click of a double click must not delete the next one.
+    private property <bool> settled: true;
+    Timer {
+        interval: 500ms;
+        running: !root.settled;
+        triggered => { root.settled = true; }
+    }
+    private property <length> row-height: 45px;
+
+    // The rest is scrolled.
+    max-height: root.models.length * root.row-height + 2px;
+    min-height: root.row-height;
+    vertical-stretch: 1000; // before the empty space below it
+
+    ListView {
+        for model[row] in root.models: Rectangle {
+            height: root.row-height;
+            accessible-role: list-item;
+            accessible-label: model.name;
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 16px;
+                HorizontalLayout {
+                    horizontal-stretch: 1;
+                    // Even an empty text would take the room of the dots.
+                    if model.before != "": Text {
+                        text: model.before;
+                        color: model.use == ModelUse.deleted ? Look.off : Look.quiet;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: model.now == "" ? 1 : 0;
+                    }
+                    // Never cut off.
+                    if model.now != "": Text {
+                        text: model.now;
+                        color: Look.accent;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        horizontal-stretch: 0;
+                    }
+                    if model.now != "": Text {
+                        text: model.after;
+                        color: Look.quiet;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                }
+                Hint { text: @tr("{} MB", model.megabytes); vertical-alignment: center; }
+                if model.use == ModelUse.in-use: Hint { text: @tr("In use"); vertical-alignment: center; }
+                if model.use == ModelUse.updating: Hint { text: @tr("Updating: {}%", root.update-percent); vertical-alignment: center; }
+                if model.use == ModelUse.deleted: Hint { text: @tr("Deleted"); vertical-alignment: center; }
+                if model.use == ModelUse.idle: PushButton {
+                    cross-axis-self-alignment: center;
+                    text: @tr("Delete");
+                    description: model.name;
+                    clicked => {
+                        if (root.settled) {
+                            root.settled = false;
+                            root.delete(row);
+                        }
+                    }
+                }
+            }
+            if row > 0: Line { y: 0; }
+        }
+    }
+}
+
+// What the user says, and what is written instead of it, if anything.
+export struct WordRow {
+    said: string,
+    written: string,
+}
+
+component WordList inherits Card {
+    in property <[WordRow]> words;
+    callback delete(row: int);
+    // With the spaces around it made visible.
+    pure callback written-in-list(text: string) -> string;
+    private property <length> row-height: 41px;
+    // The next row comes under the mouse: the second click of a double click is not for it.
+    private property <bool> settled: true;
+    Timer {
+        interval: 500ms;
+        running: !root.settled;
+        triggered => { root.settled = true; }
+    }
+
+    public function show(row: int) {
+        list.ensure-row-visible(row, ScrollBehavior.instant);
+    }
+
+    visible: root.words.length > 0;
+    // The rest is scrolled.
+    max-height: root.words.length * root.row-height + 2px;
+    min-height: min(root.words.length, 1) * root.row-height;
+    vertical-stretch: 1000; // before the empty space below it
+
+    list := ListView {
+        for word[row] in root.words: Rectangle {
+            height: root.row-height;
+            accessible-role: list-item;
+            accessible-label: word.written == "" ? word.said : word.said + " → " + word.written;
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 16px;
+                Text {
+                    text: word.said;
+                    color: Look.text;
+                    vertical-alignment: center;
+                    overflow: elide;
+                    horizontal-stretch: 1;
+                    preferred-width: 0;
+                }
+                if word.written != "": Text {
+                    text: "→  " + root.written-in-list(word.written);
+                    color: Look.quiet;
+                    vertical-alignment: center;
+                    overflow: elide;
+                    horizontal-stretch: 1;
+                    preferred-width: 0;
+                }
+                PushButton {
+                    cross-axis-self-alignment: center;
+                    text: @tr("Delete");
+                    description: word.said;
+                    clicked => {
+                        if (root.settled) {
+                            root.settled = false;
+                            root.delete(row);
+                        }
+                    }
+                }
+            }
+            if row > 0: Line { y: 0; }
+        }
+    }
+}
+
+component Cell inherits HorizontalLayout {
+    width: 104px;
+    alignment: center;
+    VerticalLayout {
+        alignment: center;
+        @children
+    }
+}
+
+component AppList inherits Card {
+    in property <[AppRow]> apps;
+    in property <bool> sites;
+    // Whether the Enter column has any effect.
+    in property <bool> enter-available;
+    in-out property <int> selected;
+    // The user has switched something in a row.
+    callback edited();
+    callback forget(row: int);
+    // The next row comes under the mouse: the second click of a double click is not for it.
+    private property <bool> settled: true;
+    Timer {
+        interval: 500ms;
+        running: !root.settled;
+        triggered => { root.settled = true; }
+    }
+
+    function select(row: int) {
+        root.selected = max(0, min(row, root.apps.length - 1));
+        list.ensure-row-visible(root.selected, ScrollBehavior.instant);
+    }
+
+    border-color: keys.has-focus ? Look.off : Look.line;
+
+    HorizontalLayout {
+        height: 36px;
+        padding-left: 16px;
+        padding-right: 16px; // for the scroll bar
+        Hint { text: root.sites ? @tr("Program or site") : @tr("Program"); vertical-alignment: center; horizontal-stretch: 1; }
+        Cell { Hint { text: @tr("Type text"); vertical-alignment: center; } }
+        Cell { Hint { text: @tr("Enter"); vertical-alignment: center; } }
+        // As wide as the buttons below.
+        PushButton { visible: false; text: @tr("Delete"); }
+    }
+    Line { }
+    keys := FocusScope {
+        vertical-stretch: 1;
+        // The arrows also come from a tick that was clicked. It must not keep the focus while another row is selected.
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow) {
+                self.focus();
+                root.select(root.selected - 1);
+                return accept;
+            }
+            if (event.text == Key.DownArrow) {
+                self.focus();
+                root.select(root.selected + 1);
+                return accept;
+            }
+            reject
+        }
+        list := ListView {
+            for app[row] in root.apps: Rectangle {
+                // With `sites` off, the settings of sites have no effect: their rows are gray, but can still be deleted.
+                property <bool> used: root.sites || !app.site;
+                height: 41px;
+                background: row == root.selected ? Look.chosen : touch.has-hover ? Look.hovered : transparent;
+                accessible-role: list-item;
+                accessible-label: app.name;
+                accessible-item-selectable: true;
+                accessible-item-selected: row == root.selected;
+                accessible-action-default => { root.select(row); }
+                touch := TouchArea {
+                    clicked => {
+                        root.select(row);
+                        keys.focus();
+                    }
+                }
+                HorizontalLayout {
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    Text {
+                        text: app.name;
+                        color: used ? Look.text : Look.off;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                    Cell {
+                        Tick {
+                            label: @tr("Type text: {}", app.name);
+                            enabled: used;
+                            checked <=> app.input;
+                            toggled => {
+                                root.select(row);
+                                root.edited();
+                            }
+                        }
+                    }
+                    Cell {
+                        Tick {
+                            label: @tr("Enter: {}", app.name);
+                            enabled: used && root.enter-available && app.input;
+                            checked <=> app.enter;
+                            toggled => {
+                                root.select(row);
+                                root.edited();
+                            }
+                        }
+                    }
+                    PushButton {
+                        cross-axis-self-alignment: center;
+                        text: @tr("Delete");
+                        description: app.name;
+                        clicked => {
+                            if (root.settled) {
+                                root.settled = false;
+                                root.forget(row);
+                            }
+                        }
+                    }
+                }
+                if row > 0: Line { y: 0; }
+            }
+        }
+    }
+}
+
+component Page inherits VerticalLayout {
+    padding: 24px;
+    spacing: 10px;
+}
+
+export component SettingsWindow inherits Window {
+    // The languages of the dictation, each in itself, and the number of the one in the list. It is only used once its
+    // model is there.
+    in property <[string]> speech-languages;
+    in-out property <int> speech-language;
+    // The code of the chosen one, as in the settings.
+    in-out property <string> speech-code;
+    // The one in use, if it is not the one in the list and works.
+    in property <string> speech-now;
+    in property <bool> model-missing;
+    in property <int> model-megabytes;
+    in property <bool> downloading;
+    in property <int> download-percent;
+    in property <string> download-error;
+    // The program itself is replacing a model of another version. Whether it is the missing one, and how far it is.
+    in property <bool> missing-updating;
+    in property <int> model-update-percent;
+    // One is over, with or without an error.
+    callback model-updated(error: string);
+    in property <[ModelRow]> models;
+    callback speech-picked();
+    callback download();
+    callback cancel-download();
+    // "Cancel" comes in the place of "Download" and the other way round: the second click of a double click is not for it.
+    private property <bool> settled: true;
+    changed downloading => { root.settled = false; }
+    changed update-state => { root.settled = false; } // the same with its buttons
+    Timer {
+        interval: 500ms;
+        running: !root.settled;
+        triggered => { root.settled = true; }
+    }
+    // Called by the download itself. The error is empty if all is well.
+    callback download-over(error: string);
+    callback delete-model(row: int);
+    // Shows what has to be downloaded before anything can be dictated.
+    callback model-needed();
+    // The user's own words.
+    in property <[WordRow]> words;
+    in property <int> max-words;
+    // Returns what could not be added.
+    callback add-words(said: string, written: string) -> string;
+    callback delete-word(row: int);
+    pure callback one-line(text: string) -> string;
+    pure callback written-in-one-line(text: string) -> string;
+    pure callback written-in-list(text: string) -> string;
+    public function show-word(row: int) {
+        word-list.show(row);
+    }
+    function add-words-typed() {
+        if (new-words.text != "") {
+            new-words.text = root.add-words(new-words.text, new-written.text);
+            if (new-words.text == "") {
+                new-written.text = "";
+            }
+        }
+        new-words.focus();
+    }
+    // Each in itself, and the number of the chosen one.
+    in property <[string]> languages;
+    in-out property <int> language;
+    // The first one is the default one of Windows.
+    in property <[string]> microphones;
+    in-out property <int> microphone;
+    // Devices come and go while the window is open.
+    callback microphones-needed();
+    // In the order of ENTER_MODES in main.rs.
+    in-out property <int> enter-mode;
+    // Whether each site in a browser has its own settings.
+    in-out property <bool> sites;
+    in-out property <bool> autostart;
+    // False if Windows does not let the program see the autostart entry.
+    in property <bool> autostart-available: true;
+    // The program refers to these rows by their numbers.
+    in property <[AppRow]> apps;
+    in-out property <int> selected-app: -1;
+    in-out property <int> tab;
+    private property <bool> per-app: root.enter-mode == 2;
+    in property <string> version;
+    in property <UpdateState> update-state;
+    in property <string> new-version;
+    in property <int> update-percent;
+    in property <string> update-error;
+    // Whether the program looks for a newer version and installs it by itself.
+    in-out property <bool> auto-update;
+    private property <bool> is-newer: root.update-state == UpdateState.available || root.update-state == UpdateState.ready;
+    callback check-now();
+    callback update();
+    callback cancel-update();
+    // Called by the threads that do it. The error is empty if all is well.
+    callback update-checked(error: string);
+    callback update-over(error: string);
+    // The address of the page of the program, without https://.
+    in property <string> page;
+    callback open-licenses();
+    // The reason alone, like the one below.
+    in property <string> licenses-error;
+    // Why something could not be read, saved or changed; empty if all is well.
+    in property <string> error;
+    // The reason alone, so that the text around it follows the language.
+    in property <string> autostart-error;
+    // There is no button to save: every change works at once.
+    callback settings-changed();
+    callback autostart-changed();
+    // Removes the row with this number.
+    callback forget(row: int);
+    // A dictation in this program or on this site is over, and it has no profile yet.
+    callback app-used(name: string);
+    // Windows has made a new taskbar, or its scale has changed.
+    callback taskbar-created();
+    // The user is being recorded, or not any more.
+    callback recording-changed(on: bool);
+    // The window has come to a monitor with another scale.
+    callback scale-changed();
+    private property <float> scale: 1phx / 1px;
+    changed scale => { root.scale-changed(); }
+
+    // An open list would still be there when the window is shown again.
+    public function close-lists() {
+        languages.close();
+        microphones.close();
+        speech.close();
+    }
+
+    title: "Capscribe · " + @tr("Settings");
+    width: 800px;
+    // With the title bar it just fits above the taskbar of a 1920x1080 screen at 200%.
+    height: 468px;
+    background: Look.background;
+    default-font-size: 14px;
+
+    HorizontalLayout {
+        VerticalLayout {
+            width: 190px;
+            padding: 10px;
+            padding-top: 18px;
+            spacing: 14px;
+            HorizontalLayout {
+                padding-left: 12px;
+                Text { text: @tr("Settings"); color: Look.text; font-size: 17px; font-weight: 600; }
+            }
+            Sections {
+                sections: [
+                    { name: @tr("General"), icon: @image-url("icons/general.svg") },
+                    { name: @tr("Dictation"), icon: @image-url("icons/dictation.svg") },
+                    { name: @tr("Recognition"), icon: @image-url("icons/speech.svg") },
+                    { name: @tr("Dictionary"), icon: @image-url("icons/dictionary.svg") },
+                    { name: @tr("Programs"), icon: @image-url("icons/apps.svg") },
+                    { name: @tr("About"), icon: @image-url("icons/info.svg") },
+                ];
+                chosen <=> root.tab;
+            }
+            Rectangle { vertical-stretch: 1; }
+        }
+        Rectangle { width: 1px; background: Look.line; }
+        VerticalLayout {
+            Rectangle {
+                vertical-stretch: 1;
+                Page {
+                    visible: root.tab == 0;
+                    alignment: start;
+                    Card {
+                        Row {
+                            name: @tr("Interface language");
+                            languages := DropDown {
+                                label: @tr("Interface language");
+                                names: root.languages;
+                                chosen: root.language;
+                                picked(row) => {
+                                    root.language = row;
+                                    root.settings-changed();
+                                }
+                            }
+                        }
+                        Line { }
+                        SwitchRow {
+                            name: @tr("Start with Windows");
+                            failure: root.autostart-error == "" ? "" : @tr("Could not change the startup setting: {}", root.autostart-error);
+                            enabled: root.autostart-available;
+                            checked <=> root.autostart;
+                            toggled => { root.autostart-changed(); }
+                        }
+                    }
+                }
+                // It fills the window, so an error below it does not leave enough room.
+                ScrollView {
+                    visible: root.tab == 1;
+                    content-width: self.visible-width;
+                    content-height: max(self.visible-height, dictation.preferred-height);
+                    dictation := Page {
+                        width: 100%;
+                        alignment: start;
+                        Card {
+                            Row {
+                                name: @tr("Microphone");
+                                microphones := DropDown {
+                                    width: 380px;
+                                    label: @tr("Microphone");
+                                    names: root.microphones;
+                                    chosen: root.microphone;
+                                    opening => { root.microphones-needed(); }
+                                    picked(row) => {
+                                        root.microphone = row;
+                                        root.settings-changed();
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle { height: 4px; }
+                        Caption { text: @tr("Keyboard shortcuts"); }
+                        Card {
+                            Shortcut { keys: ["Caps Lock"]; action: @tr("Hold down the key and speak"); }
+                            Line { }
+                            Shortcut { keys: ["Shift", "Caps Lock"]; action: @tr("Type text without pressing Enter"); }
+                            Line { }
+                            Shortcut { keys: ["Ctrl", "Caps Lock"]; action: @tr("Type text and press Enter"); }
+                            Line { }
+                            Shortcut { keys: ["Esc"]; action: @tr("Cancel dictation"); }
+                        }
+                        Rectangle { height: 4px; }
+                        Caption { text: @tr("Text input"); }
+                        Card {
+                            Row {
+                                name: @tr("Press Enter");
+                                hint: @tr("In chats, Enter sends the message.");
+                                Segments {
+                                    label: @tr("Press Enter");
+                                    names: [@tr("Never"), @tr("Always"), @tr("Per program")];
+                                    chosen: root.enter-mode;
+                                    picked(mode) => {
+                                        root.enter-mode = mode;
+                                        root.settings-changed();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Page {
+                    visible: root.tab == 2;
+                    Card {
+                        vertical-stretch: 0;
+                        Row {
+                            name: @tr("Recognition language");
+                            speech := DropDown {
+                                width: 200px;
+                                label: @tr("Recognition language");
+                                names: root.speech-languages;
+                                chosen: root.speech-language;
+                                enabled: !root.downloading;
+                                picked(row) => {
+                                    root.speech-language = row;
+                                    root.speech-picked();
+                                }
+                            }
+                        }
+                        if root.downloading || root.missing-updating: progress := Row {
+                            private property <int> percent: root.downloading ? root.download-percent : root.model-update-percent;
+                            padding-top: 0;
+                            name: @tr("Downloading: {}%", self.percent);
+                            HorizontalLayout {
+                                spacing: 16px;
+                                Progress {
+                                    width: 200px;
+                                    cross-axis-self-alignment: center;
+                                    label: @tr("Download");
+                                    percent: progress.percent;
+                                }
+                                if root.downloading: PushButton { text: @tr("Cancel"); clicked => { if (root.settled) { root.cancel-download(); } } }
+                            }
+                        }
+                        if root.model-missing && !root.downloading && !root.missing-updating: Row {
+                            padding-top: 0;
+                            name: @tr("The model for this language has not been downloaded yet");
+                            name-color: Look.warning;
+                            hint: root.speech-now == "" ? "" : @tr("Recognition language until the download finishes: {}", root.speech-now);
+                            failure: root.download-error;
+                            PushButton {
+                                text: @tr("Download ({} MB)", root.model-megabytes);
+                                clicked => { if (root.settled) { root.download(); } }
+                            }
+                        }
+                    }
+                    Rectangle { height: 4px; }
+                    Caption { text: @tr("Speech models"); }
+                    if root.models.length == 0: Card {
+                        vertical-stretch: 0;
+                        HorizontalLayout {
+                            height: 43px;
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            Text {
+                                text: @tr("To start dictating, choose a language and download its speech model");
+                                color: Look.quiet;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                    if root.models.length > 0: ModelList {
+                        models: root.models;
+                        update-percent: root.model-update-percent;
+                        delete(row) => { root.delete-model(row); }
+                    }
+                    Note { text: @tr("Capscribe recognizes speech on your computer without sending audio anywhere."); }
+                    Rectangle { vertical-stretch: 1; }
+                }
+                Page {
+                    visible: root.tab == 3;
+                    Hint {
+                        text: @tr("Add names and terms that Capscribe often mishears to help the model recognize them.") + "\n" + @tr("You can also set a replacement: “colon” → “:”, “new line” → “{}”.", "\\n");
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        new-words := Field {
+                            horizontal-stretch: 1;
+                            label: @tr("Word or phrase");
+                            accepted => { root.add-words-typed(); }
+                            one-line(text) => { root.one-line(text) }
+                        }
+                        new-written := Field {
+                            horizontal-stretch: 1;
+                            label: @tr("Replace with (optional)");
+                            accepted => { root.add-words-typed(); }
+                            one-line(text) => { root.written-in-one-line(text) }
+                        }
+                        PushButton {
+                            cross-axis-self-alignment: center;
+                            text: @tr("Add");
+                            enabled: new-words.text != "" && root.words.length < root.max-words;
+                            clicked => { root.add-words-typed(); }
+                        }
+                    }
+                    if root.words.length >= root.max-words: Hint { text: @tr("The dictionary is full: {} entries.", root.max-words); }
+                    word-list := WordList {
+                        words: root.words;
+                        delete(row) => { root.delete-word(row); }
+                        written-in-list(text) => { root.written-in-list(text) }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                }
+                Page {
+                    visible: root.tab == 4;
+                    Hint {
+                        text: @tr("Programs you dictate in will appear here.");
+                    }
+                    AppList {
+                        vertical-stretch: 1;
+                        apps: root.apps;
+                        sites: root.sites;
+                        enter-available: root.per-app;
+                        selected <=> root.selected-app;
+                        edited => { root.settings-changed(); }
+                        forget(row) => {
+                            root.forget(row);
+                            root.selected-app = -1;
+                            root.settings-changed();
+                        }
+                    }
+                    Note {
+                        text: @tr("Use the Enter column to choose whether Capscribe presses Enter after typing the text.") + (root.per-app
+                            ? ""
+                            : "\n" + @tr("This setting applies only when “Press Enter” is set to “Per program” under “Dictation”."));
+                    }
+                    Card {
+                        SwitchRow {
+                            name: @tr("Separate settings for each site in your browser");
+                            hint: @tr("Only the domain name is saved, even in private windows.");
+                            checked <=> root.sites;
+                            toggled => { root.settings-changed(); }
+                        }
+                    }
+                }
+                // Several errors at once need more room than there is.
+                ScrollView {
+                    visible: root.tab == 5;
+                    content-width: self.visible-width;
+                    content-height: max(self.visible-height, about.preferred-height);
+                    about := Page {
+                        width: 100%;
+                        alignment: start;
+                        HorizontalLayout {
+                            padding-bottom: 10px;
+                            spacing: 16px;
+                            Image {
+                                width: 56px;
+                                height: 56px;
+                                source: @image-url("../assets/capscribe.svg");
+                                accessible-role: none;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 2px;
+                                Text { text: "Capscribe"; color: Look.text; font-size: 20px; font-weight: 600; }
+                                Text { text: @tr("Voice typing for Windows"); color: Look.quiet; font-size: 13px; }
+                            }
+                        }
+                        Card {
+                            if root.update-state != UpdateState.downloading: Row {
+                                // Together with the switch below it.
+                                padding-bottom: 4px;
+                                name: @tr("Version {}", root.version);
+                                hint: root.update-state == UpdateState.latest ? @tr("You have the latest version")
+                                    : root.update-state == UpdateState.ready && root.auto-update
+                                        ? @tr("Version {} will be installed the next time Capscribe starts", root.new-version)
+                                    : root.is-newer ? @tr("Version {} is available", root.new-version)
+                                    : "";
+                                failure: root.update-error;
+                                PushButton {
+                                    text: root.update-state == UpdateState.ready && root.auto-update ? @tr("Update now")
+                                        : root.is-newer ? @tr("Update")
+                                        : root.update-state == UpdateState.checking ? @tr("Checking…")
+                                        : @tr("Check for updates");
+                                    enabled: root.update-state != UpdateState.checking;
+                                    clicked => {
+                                        if (root.settled && root.is-newer) {
+                                            root.update();
+                                        } else if (root.settled) {
+                                            root.check-now();
+                                        }
+                                    }
+                                }
+                            }
+                            if root.update-state == UpdateState.downloading: Row {
+                                padding-bottom: 4px;
+                                name: @tr("Downloading: {}%", root.update-percent);
+                                HorizontalLayout {
+                                    spacing: 16px;
+                                    Progress {
+                                        width: 200px;
+                                        cross-axis-self-alignment: center;
+                                        label: @tr("Download");
+                                        percent: root.update-percent;
+                                    }
+                                    PushButton { text: @tr("Cancel"); clicked => { if (root.settled) { root.cancel-update(); } } }
+                                }
+                            }
+                            SwitchRow {
+                                name: @tr("Update automatically");
+                                checked <=> root.auto-update;
+                                toggled => { root.settings-changed(); }
+                            }
+                            Line { }
+                            Row {
+                                name: @tr("Project page");
+                                failure: page-link.failed ? @tr("Could not open the browser") : "";
+                                page-link := WebLink { address: root.page; label: @tr("Project page"); }
+                            }
+                            Line { }
+                            Row {
+                                name: @tr("Licenses");
+                                failure: root.licenses-error == "" ? "" : @tr("Could not open the file: {}", root.licenses-error);
+                                PushButton {
+                                    text: @tr("Open");
+                                    description: @tr("Licenses");
+                                    clicked => { root.open-licenses(); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if root.error != "": HorizontalLayout {
+                padding: 24px;
+                padding-top: 0;
+                Failure { text: root.error; }
+            }
+        }
+    }
+}
+
+// A language that can be dictated without a download.
+export struct TrayLanguage {
+    code: string,
+    name: string,
+    used: bool,
+}
+
+export component Tray inherits SystemTrayIcon {
+    // In the size of the tray.
+    in property <image> picture;
+    in property <[TrayLanguage]> speech-languages;
+    // Empty if there is none.
+    in property <string> new-version;
+    callback open-settings();
+    callback update();
+    callback speech-picked(code: string);
+    callback copy-last();
+    callback quit();
+
+    icon: root.picture;
+    tooltip: "Capscribe";
+    clicked => { root.open-settings(); }
+
+    Menu {
+        if root.new-version != "": MenuItem {
+            title: @tr("Update to version {}", root.new-version);
+            activated => { root.update(); }
+        }
+        MenuItem { title: @tr("Settings…"); activated => { root.open-settings(); } }
+        if root.speech-languages.length > 0: Menu {
+            title: @tr("Recognition language");
+            for language in root.speech-languages: MenuItem {
+                title: language.name;
+                checkable: true;
+                checked: language.used;
+                activated => { root.speech-picked(language.code); }
+            }
+        }
+        MenuItem { title: @tr("Copy the last phrase"); activated => { root.copy-last(); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Quit"); activated => { root.quit(); } }
+    }
+}

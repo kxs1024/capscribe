@@ -1,0 +1,9 @@
+/target/
+
+# Voice recordings for testing.
+*.wav
+*.m4a
+*.mp3
+*.ogg
+*.oga
+*.flac

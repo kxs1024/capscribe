@@ -1,0 +1,399 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"X-Language-Name: Русский\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+# The settings window and the tray menu.
+msgid "Program or site"
+msgstr "Приложение или сайт"
+
+msgid "Program"
+msgstr "Приложение"
+
+msgid "Type text"
+msgstr "Ввод текста"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Type text: {}"
+msgstr "Ввод текста: {}"
+
+msgid "Enter: {}"
+msgstr "Enter: {}"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Dictation"
+msgstr "Диктовка"
+
+msgid "Programs"
+msgstr "Приложения"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "About"
+msgstr "О программе"
+
+msgid "Voice typing for Windows"
+msgstr "Голосовой ввод для Windows"
+
+msgid "Text input"
+msgstr "Ввод текста"
+
+msgid "Press Enter"
+msgstr "Нажимать Enter"
+
+msgid "In chats, Enter sends the message."
+msgstr "В чатах Enter отправляет сообщение."
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Per program"
+msgstr "По приложениям"
+
+msgid "Keyboard shortcuts"
+msgstr "Горячие клавиши"
+
+msgid "Hold down the key and speak"
+msgstr "Удерживайте клавишу и говорите"
+
+msgid "Type text without pressing Enter"
+msgstr "Ввести текст без нажатия Enter"
+
+msgid "Type text and press Enter"
+msgstr "Ввести текст и нажать Enter"
+
+msgid "Cancel dictation"
+msgstr "Отменить диктовку"
+
+msgid "Programs you dictate in will appear here."
+msgstr "Здесь появятся приложения, в которых вы диктовали."
+
+msgid "Use the Enter column to choose whether Capscribe presses Enter after typing the text."
+msgstr "В столбце Enter отметьте, где Capscribe должен нажимать Enter после ввода текста."
+
+msgid "This setting applies only when “Press Enter” is set to “Per program” under “Dictation”."
+msgstr "Эта настройка действует только в режиме «По приложениям» (раздел «Диктовка», параметр «Нажимать Enter»)."
+
+msgid "Separate settings for each site in your browser"
+msgstr "Отдельные настройки для каждого сайта в браузере"
+
+msgid "Only the domain name is saved, even in private windows."
+msgstr "Сохраняется только домен, даже в приватных окнах."
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Default: {}"
+msgstr "По умолчанию: {}"
+
+msgid "{} (not connected)"
+msgstr "{} (не подключён)"
+
+msgid "Start with Windows"
+msgstr "Запускать вместе с Windows"
+
+msgid "Could not change the startup setting: {}"
+msgstr "Не удалось изменить автозапуск: {}"
+
+msgid "Version {}"
+msgstr "Версия {}"
+
+msgid "Project page"
+msgstr "Страница проекта"
+
+msgid "Could not open the browser"
+msgstr "Не удалось открыть браузер"
+
+msgid "Licenses"
+msgstr "Лицензии"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Could not open the file: {}"
+msgstr "Не удалось открыть файл: {}"
+
+msgid "Settings…"
+msgstr "Настройки…"
+
+msgid "Copy the last phrase"
+msgstr "Скопировать последнюю фразу"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "Recognition"
+msgstr "Распознавание"
+
+msgid "Recognition language"
+msgstr "Язык распознавания"
+
+msgid "Downloading: {}%"
+msgstr "Загрузка: {}%"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "The model for this language has not been downloaded yet"
+msgstr "Модель для этого языка ещё не скачана"
+
+msgid "Recognition language until the download finishes: {}"
+msgstr "Язык распознавания до конца загрузки: {}"
+
+msgid "Download ({} MB)"
+msgstr "Скачать ({} МБ)"
+
+msgid "Speech models"
+msgstr "Модели распознавания"
+
+msgid "To start dictating, choose a language and download its speech model"
+msgstr "Чтобы начать диктовать, выберите язык и скачайте модель"
+
+msgid "Capscribe recognizes speech on your computer without sending audio anywhere."
+msgstr "Capscribe распознаёт речь на вашем компьютере и никуда не передаёт аудио."
+
+msgid "{} MB"
+msgstr "{} МБ"
+
+msgid "In use"
+msgstr "Используется"
+
+msgid "Updating: {}%"
+msgstr "Обновление: {}%"
+
+msgid "Deleted"
+msgstr "Удалено"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Dictionary"
+msgstr "Словарь"
+
+msgid "Add names and terms that Capscribe often mishears to help the model recognize them."
+msgstr "Добавьте имена и термины, в которых Capscribe часто ошибается: это поможет модели их распознать."
+
+msgid "You can also set a replacement: “colon” → “:”, “new line” → “{}”."
+msgstr "Можно задать замену: «двоеточие» → «:», «новая строка» → «{}»."
+
+msgid "Replace with (optional)"
+msgstr "Заменять на (необязательно)"
+
+msgid "Word or phrase"
+msgstr "Слово или фраза"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "The dictionary is full: {} entries."
+msgstr "Словарь заполнен. Всего записей: {}."
+
+# The overlay and the messages.
+msgid "Capscribe is already running. Its icon is in the system tray."
+msgstr "Capscribe уже работает. Значок находится в трее."
+
+msgid "The original program “Диктатор” is running. Both programs use Caps Lock. Quit “Диктатор” from its system tray menu first."
+msgstr "Запущена исходная программа «Диктатор». Обе программы используют Caps Lock. Сначала закройте «Диктатор» через меню значка в трее."
+
+msgid "Capscribe is ready"
+msgstr "Capscribe готов"
+
+msgid "{} · hold Caps Lock and speak"
+msgstr "{} · удерживайте Caps Lock и говорите"
+
+msgid "+ Enter"
+msgstr "+ Enter"
+
+msgid "No typing"
+msgstr "Без ввода"
+
+msgid "Identifying site"
+msgstr "Определяю сайт"
+
+msgid "Canceled"
+msgstr "Отменено"
+
+msgid "Recognizing…"
+msgstr "Распознаю…"
+
+msgid "Wait for speech recognition to finish"
+msgstr "Дождитесь окончания распознавания"
+
+msgid "No speech recognized"
+msgstr "Речь не распознана"
+
+msgid "Window changed"
+msgstr "Окно сменилось"
+
+msgid "The text was not typed"
+msgstr "Текст не введён"
+
+msgid "Typing is off"
+msgstr "Ввод выключен"
+
+msgid "Could not identify the site"
+msgstr "Не удалось определить сайт"
+
+msgid "You can copy the text from Capscribe’s system tray menu"
+msgstr "Текст можно скопировать через меню значка Capscribe в трее"
+
+msgid "The program is not responding"
+msgstr "Программа не отвечает"
+
+msgid "Check whether the text has appeared"
+msgstr "Проверьте, появился ли текст"
+
+msgid "No text yet"
+msgstr "Пока нет текста"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "The clipboard is busy"
+msgstr "Буфер обмена занят"
+
+msgid "Try again"
+msgstr "Попробуйте ещё раз"
+
+msgid "Capscribe can now read the settings file. Your last change was not applied. Please make that change again."
+msgstr "Файл настроек удалось прочитать только сейчас. Последнее изменение не применено. Повторите его."
+
+msgid "Could not set up Caps Lock for dictation: {}"
+msgstr "Не удалось настроить Caps Lock для диктовки: {}"
+
+msgid "Capscribe could not read your settings and is using the defaults. Error: {}"
+msgstr "Не удалось прочитать файл настроек. Используются значения по умолчанию. Ошибка: {}"
+
+msgid "The settings file is damaged. Capscribe is using the default settings. The original file was saved here: {}"
+msgstr "Файл настроек повреждён. Используются значения по умолчанию. Прежний файл сохранён здесь: {}"
+
+msgid "Capscribe cannot read the settings file. Changes will last only until you quit the program. Error: {}"
+msgstr "Не удаётся прочитать файл настроек. Изменения действуют только до выхода из программы. Ошибка: {}"
+
+msgid "Capscribe could not save your settings. They will stay in effect until you quit the program. Error: {}"
+msgstr "Не удалось сохранить настройки. Они будут действовать до выхода из программы. Ошибка: {}"
+
+msgid "Release Shift to type the text"
+msgstr "Отпустите Shift, чтобы ввести текст"
+
+msgid "Release Alt to type the text"
+msgstr "Отпустите Alt, чтобы ввести текст"
+
+msgid "Release Ctrl to type the text"
+msgstr "Отпустите Ctrl, чтобы ввести текст"
+
+msgid "Release Win to type the text"
+msgstr "Отпустите Win, чтобы ввести текст"
+
+msgid "Close the menu to type the text"
+msgstr "Закройте меню, чтобы ввести текст"
+
+msgid "No active text field"
+msgstr "Нет активного поля ввода"
+
+msgid "Could not read the speech model"
+msgstr "Не удалось прочитать модель"
+
+msgid "The speech model does not support the language “{}”"
+msgstr "Модель не поддерживает язык «{}»"
+
+msgid "No microphone found"
+msgstr "Микрофон не найден"
+
+msgid "The microphone is not available"
+msgstr "Микрофон недоступен"
+
+msgid "WinMM code {}"
+msgstr "Код WinMM {}"
+
+msgid "There is no speech model"
+msgstr "Нет модели распознавания"
+
+msgid "Download it in the settings"
+msgstr "Скачайте её в настройках"
+
+msgid "Downloading a new speech model"
+msgstr "Загружается новая модель распознавания"
+
+msgid "You can dictate again when the download finishes"
+msgstr "После загрузки вы снова сможете диктовать"
+
+msgid "The speech model is damaged"
+msgstr "Модель распознавания повреждена"
+
+msgid "Download it again in the settings"
+msgstr "Скачайте её заново в настройках"
+
+msgid "Could not communicate with the server. Check your internet connection. Error code: {}"
+msgstr "Нет связи с сервером. Проверьте подключение к интернету. Код ошибки: {}"
+
+msgid "The server did not return the file. HTTP status code: {}"
+msgstr "Сервер не вернул файл. Код ответа HTTP: {}"
+
+msgid "The downloaded file is damaged. Try again"
+msgstr "Скачанный файл повреждён. Попробуйте ещё раз"
+
+msgid "Could not save the file: {}"
+msgstr "Не удалось сохранить файл: {}"
+
+msgid "Could not delete the file: {}"
+msgstr "Не удалось удалить файл: {}"
+
+msgid "You have the latest version"
+msgstr "Установлена последняя версия"
+
+msgid "Version {} is available"
+msgstr "Доступна версия {}"
+
+msgid "Version {} will be installed the next time Capscribe starts"
+msgstr "Версия {} установится при следующем запуске Capscribe"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Update now"
+msgstr "Обновить сейчас"
+
+msgid "Checking…"
+msgstr "Проверяю…"
+
+msgid "Check for updates"
+msgstr "Проверить наличие обновлений"
+
+msgid "Update automatically"
+msgstr "Обновлять автоматически"
+
+msgid "Update to version {}"
+msgstr "Обновить до версии {}"
+
+msgid "Could not check for updates. HTTP status code: {}"
+msgstr "Не удалось проверить наличие обновлений. Код ответа HTTP: {}"
+
+msgid "Could not check for updates"
+msgstr "Не удалось проверить наличие обновлений"
+
+msgid "Could not install the update. Download the new version from the project page. Error: {}"
+msgstr "Не удалось установить обновление. Скачайте новую версию со страницы проекта. Ошибка: {}"
+
+msgid "The new version failed to start correctly. The previous version has been restored. Error: {}"
+msgstr "Сбой при запуске новой версии. Восстановлена предыдущая версия. Ошибка: {}"

@@ -1,0 +1,15 @@
+{
+  "strip": {"program": "Почта", "language": "Русский"},
+  "message": {
+    "title": "Новое письмо",
+    "to": ["Кому", "Мария"],
+    "subject": ["Тема", "Встреча в пятницу"],
+    "text": "Мария, привет! Давай перенесём встречу в пятницу на три часа. Презентацию пришлю вечером."
+  },
+  "words": ["Capscribe", "Kubernetes", "Новосёлов", "PostgreSQL"],
+  "replacements": [
+    {"said": "двоеточие", "written": ":"},
+    {"said": "новая строка", "written": "\n"},
+    {"said": "моя почта", "written": "anna@example.com"}
+  ]
+}

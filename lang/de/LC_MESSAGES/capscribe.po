@@ -1,0 +1,398 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"X-Language-Name: Deutsch\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The settings window and the tray menu.
+msgid "Program or site"
+msgstr "Programm oder Website"
+
+msgid "Program"
+msgstr "Programm"
+
+msgid "Type text"
+msgstr "Text eingeben"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Type text: {}"
+msgstr "Text eingeben: {}"
+
+msgid "Enter: {}"
+msgstr "Enter: {}"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Dictation"
+msgstr "Diktat"
+
+msgid "Programs"
+msgstr "Programme"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "About"
+msgstr "Info"
+
+msgid "Voice typing for Windows"
+msgstr "Spracheingabe für Windows"
+
+msgid "Text input"
+msgstr "Texteingabe"
+
+msgid "Press Enter"
+msgstr "Enter drücken"
+
+msgid "In chats, Enter sends the message."
+msgstr "In Chats sendet Enter die Nachricht ab."
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "Always"
+msgstr "Immer"
+
+msgid "Per program"
+msgstr "Je nach Programm"
+
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+msgid "Hold down the key and speak"
+msgstr "Gedrückt halten und sprechen"
+
+msgid "Type text without pressing Enter"
+msgstr "Text ohne Enter eingeben"
+
+msgid "Type text and press Enter"
+msgstr "Text eingeben und Enter drücken"
+
+msgid "Cancel dictation"
+msgstr "Diktat abbrechen"
+
+msgid "Programs you dictate in will appear here."
+msgstr "Hier erscheinen die Programme, in die Sie diktiert haben."
+
+msgid "Use the Enter column to choose whether Capscribe presses Enter after typing the text."
+msgstr "Die Spalte „Enter“ legt fest, ob nach der Texteingabe Enter gedrückt wird."
+
+msgid "This setting applies only when “Press Enter” is set to “Per program” under “Dictation”."
+msgstr "Diese Einstellung gilt nur, wenn Sie unter „Diktat“ für „Enter drücken“ die Option „Je nach Programm“ wählen."
+
+msgid "Separate settings for each site in your browser"
+msgstr "Eigene Einstellungen für Websites im Browser"
+
+msgid "Only the domain name is saved, even in private windows."
+msgstr "Auch in privaten Fenstern wird nur der Domainname gespeichert."
+
+msgid "Interface language"
+msgstr "Programmsprache"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Default: {}"
+msgstr "Standard: {}"
+
+msgid "{} (not connected)"
+msgstr "{} (nicht verbunden)"
+
+msgid "Start with Windows"
+msgstr "Mit Windows starten"
+
+msgid "Could not change the startup setting: {}"
+msgstr "Die Autostart-Einstellung konnte nicht geändert werden: {}"
+
+msgid "Version {}"
+msgstr "Version {}"
+
+msgid "Project page"
+msgstr "Projektseite"
+
+msgid "Could not open the browser"
+msgstr "Der Browser konnte nicht geöffnet werden"
+
+msgid "Licenses"
+msgstr "Lizenzen"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Could not open the file: {}"
+msgstr "Die Datei konnte nicht geöffnet werden: {}"
+
+msgid "Settings…"
+msgstr "Einstellungen…"
+
+msgid "Copy the last phrase"
+msgstr "Letztes Diktat kopieren"
+
+msgid "Quit"
+msgstr "Beenden"
+
+msgid "Recognition"
+msgstr "Erkennung"
+
+msgid "Recognition language"
+msgstr "Erkennungssprache"
+
+msgid "Downloading: {}%"
+msgstr "Herunterladen: {} %"
+
+msgid "Download"
+msgstr "Herunterladen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "The model for this language has not been downloaded yet"
+msgstr "Das Modell für diese Sprache wurde noch nicht heruntergeladen"
+
+msgid "Recognition language until the download finishes: {}"
+msgstr "Erkennungssprache bis zum Abschluss des Downloads: {}"
+
+msgid "Download ({} MB)"
+msgstr "Herunterladen ({} MB)"
+
+msgid "Speech models"
+msgstr "Sprachmodelle"
+
+msgid "To start dictating, choose a language and download its speech model"
+msgstr "Um zu diktieren, wählen Sie eine Sprache und laden Sie das Modell herunter"
+
+msgid "Capscribe recognizes speech on your computer without sending audio anywhere."
+msgstr "Die Spracherkennung läuft auf Ihrem Computer. Ihre Sprachaufnahme wird nicht übertragen."
+
+msgid "{} MB"
+msgstr "{} MB"
+
+msgid "In use"
+msgstr "In Gebrauch"
+
+msgid "Updating: {}%"
+msgstr "Aktualisierung: {} %"
+
+msgid "Deleted"
+msgstr "Gelöscht"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Dictionary"
+msgstr "Wörterbuch"
+
+msgid "Add names and terms that Capscribe often mishears to help the model recognize them."
+msgstr "Fügen Sie Namen und Begriffe hinzu, die das Modell bisher falsch erkannt hat. So kann es sie besser erkennen."
+
+msgid "You can also set a replacement: “colon” → “:”, “new line” → “{}”."
+msgstr "Auch Ersetzungen sind möglich: „Doppelpunkt“ → „:“, „neue Zeile“ → „{}“."
+
+msgid "Replace with (optional)"
+msgstr "Ersetzen durch (optional)"
+
+msgid "Word or phrase"
+msgstr "Wort oder Ausdruck"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "The dictionary is full: {} entries."
+msgstr "Das Wörterbuch ist voll: {} Einträge."
+
+# The overlay and the messages.
+msgid "Capscribe is already running. Its icon is in the system tray."
+msgstr "Capscribe läuft bereits. Das Symbol befindet sich im Infobereich."
+
+msgid "The original program “Диктатор” is running. Both programs use Caps Lock. Quit “Диктатор” from its system tray menu first."
+msgstr "Das Originalprogramm „Диктатор“ läuft bereits. Da beide Programme Caps Lock verwenden, beenden Sie „Диктатор“ zuerst über das Symbol im Infobereich."
+
+msgid "Capscribe is ready"
+msgstr "Capscribe ist bereit"
+
+msgid "{} · hold Caps Lock and speak"
+msgstr "{} · Caps Lock gedrückt halten und sprechen"
+
+msgid "+ Enter"
+msgstr "+ Enter"
+
+msgid "No typing"
+msgstr "Keine Eingabe"
+
+msgid "Identifying site"
+msgstr "Website wird ermittelt"
+
+msgid "Canceled"
+msgstr "Abgebrochen"
+
+msgid "Recognizing…"
+msgstr "Erkennung läuft…"
+
+msgid "Wait for speech recognition to finish"
+msgstr "Warten Sie, bis die Erkennung abgeschlossen ist"
+
+msgid "No speech recognized"
+msgstr "Keine Sprache erkannt"
+
+msgid "Window changed"
+msgstr "Fenster gewechselt"
+
+msgid "The text was not typed"
+msgstr "Der Text wurde nicht eingegeben"
+
+msgid "Typing is off"
+msgstr "Die Texteingabe ist deaktiviert"
+
+msgid "Could not identify the site"
+msgstr "Die Website konnte nicht ermittelt werden"
+
+msgid "You can copy the text from Capscribe’s system tray menu"
+msgstr "Sie können den Text über das Menü des Capscribe-Symbols im Infobereich kopieren"
+
+msgid "The program is not responding"
+msgstr "Das Programm reagiert nicht"
+
+msgid "Check whether the text has appeared"
+msgstr "Prüfen Sie, ob der Text eingegeben wurde"
+
+msgid "No text yet"
+msgstr "Noch kein Text"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "The clipboard is busy"
+msgstr "Die Zwischenablage ist belegt"
+
+msgid "Try again"
+msgstr "Versuchen Sie es erneut"
+
+msgid "Capscribe can now read the settings file. Your last change was not applied. Please make that change again."
+msgstr "Die Einstellungsdatei konnte erst jetzt gelesen werden. Die letzte Änderung wurde nicht übernommen. Bitte nehmen Sie die Änderung erneut vor."
+
+msgid "Could not set up Caps Lock for dictation: {}"
+msgstr "Caps Lock konnte nicht für die Diktierfunktion eingerichtet werden: {}"
+
+msgid "Capscribe could not read your settings and is using the defaults. Error: {}"
+msgstr "Die Einstellungen konnten nicht gelesen werden. Es gelten die Standardwerte. Fehler: {}"
+
+msgid "The settings file is damaged. Capscribe is using the default settings. The original file was saved here: {}"
+msgstr "Die Einstellungsdatei ist beschädigt, es gelten die Standardwerte. Die alte Datei liegt hier: {}"
+
+msgid "Capscribe cannot read the settings file. Changes will last only until you quit the program. Error: {}"
+msgstr "Die Einstellungsdatei ist nicht lesbar. Änderungen gelten daher nur bis zum Beenden des Programms. Fehler: {}"
+
+msgid "Capscribe could not save your settings. They will stay in effect until you quit the program. Error: {}"
+msgstr "Die Einstellungen konnten nicht gespeichert werden. Sie gelten bis zum Beenden des Programms. Fehler: {}"
+
+msgid "Release Shift to type the text"
+msgstr "Lassen Sie Shift los, um den Text einzugeben"
+
+msgid "Release Alt to type the text"
+msgstr "Lassen Sie Alt los, um den Text einzugeben"
+
+msgid "Release Ctrl to type the text"
+msgstr "Lassen Sie Ctrl los, um den Text einzugeben"
+
+msgid "Release Win to type the text"
+msgstr "Lassen Sie Win los, um den Text einzugeben"
+
+msgid "Close the menu to type the text"
+msgstr "Schließen Sie das Menü, um den Text einzugeben"
+
+msgid "No active text field"
+msgstr "Kein aktives Textfeld"
+
+msgid "Could not read the speech model"
+msgstr "Das Sprachmodell konnte nicht gelesen werden"
+
+msgid "The speech model does not support the language “{}”"
+msgstr "Das Sprachmodell unterstützt die Sprache „{}“ nicht"
+
+msgid "No microphone found"
+msgstr "Kein Mikrofon gefunden"
+
+msgid "The microphone is not available"
+msgstr "Das Mikrofon ist nicht verfügbar"
+
+msgid "WinMM code {}"
+msgstr "WinMM-Code {}"
+
+msgid "There is no speech model"
+msgstr "Kein Sprachmodell vorhanden"
+
+msgid "Download it in the settings"
+msgstr "Laden Sie es in den Einstellungen herunter"
+
+msgid "Downloading a new speech model"
+msgstr "Neues Sprachmodell wird heruntergeladen"
+
+msgid "You can dictate again when the download finishes"
+msgstr "Nach dem Download können Sie wieder diktieren"
+
+msgid "The speech model is damaged"
+msgstr "Das Sprachmodell ist beschädigt"
+
+msgid "Download it again in the settings"
+msgstr "Laden Sie es in den Einstellungen erneut herunter"
+
+msgid "Could not communicate with the server. Check your internet connection. Error code: {}"
+msgstr "Keine Verbindung zum Server. Prüfen Sie Ihre Internetverbindung. Fehlercode: {}"
+
+msgid "The server did not return the file. HTTP status code: {}"
+msgstr "Der Server hat die Datei nicht geliefert. HTTP-Statuscode: {}"
+
+msgid "The downloaded file is damaged. Try again"
+msgstr "Die heruntergeladene Datei ist beschädigt. Versuchen Sie es erneut"
+
+msgid "Could not save the file: {}"
+msgstr "Die Datei konnte nicht gespeichert werden: {}"
+
+msgid "Could not delete the file: {}"
+msgstr "Die Datei konnte nicht gelöscht werden: {}"
+
+msgid "You have the latest version"
+msgstr "Sie haben die neueste Version"
+
+msgid "Version {} is available"
+msgstr "Version {} ist verfügbar"
+
+msgid "Version {} will be installed the next time Capscribe starts"
+msgstr "Version {} wird beim nächsten Start von Capscribe installiert"
+
+msgid "Update"
+msgstr "Aktualisieren"
+
+msgid "Update now"
+msgstr "Jetzt aktualisieren"
+
+msgid "Checking…"
+msgstr "Suche läuft…"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "Update automatically"
+msgstr "Automatisch aktualisieren"
+
+msgid "Update to version {}"
+msgstr "Auf Version {} aktualisieren"
+
+msgid "Could not check for updates. HTTP status code: {}"
+msgstr "Die Suche nach Updates ist fehlgeschlagen. HTTP-Statuscode: {}"
+
+msgid "Could not check for updates"
+msgstr "Die Suche nach Updates ist fehlgeschlagen"
+
+msgid "Could not install the update. Download the new version from the project page. Error: {}"
+msgstr "Das Update konnte nicht installiert werden. Laden Sie die neue Version von der Projektseite herunter. Fehler: {}"
+
+msgid "The new version failed to start correctly. The previous version has been restored. Error: {}"
+msgstr "Beim Start der neuen Version ist ein Fehler aufgetreten. Die vorherige Version wurde wiederhergestellt. Fehler: {}"

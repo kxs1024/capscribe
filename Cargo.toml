@@ -1,0 +1,90 @@
+[package]
+name = "capscribe"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.101"
+license = "GPL-3.0-or-later"
+description = "Offline voice dictation for Windows"
+# Also shown in the settings window.
+repository = "https://github.com/kxs1024/capscribe"
+publish = false
+
+[dependencies]
+# Only the software renderer: the settings window is opened rarely and must not keep a GPU context alive.
+# "unstable-winit-030" is for the theme of the title bar, "unstable-fontique-012" for the Chinese font. They may be gone
+# after an update of Slint.
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "system-tray", "accessibility", "raw-window-handle-06", "unstable-winit-030", "unstable-fontique-012"] }
+tinyasr = { path = "third_party/tinyasr" }
+flate2 = "1.1"
+# Slint uses it too.
+icu_properties = "2.4"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Only for UI Automation and the names of microphones: windows-sys has no COM interfaces. Slint uses this version too.
+windows = { version = "0.62", features = [
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Media_Audio",
+    "Win32_Media_Multimedia",
+    "Win32_Networking_WinHttp",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+hound = "3.5"
+
+[build-dependencies]
+flate2 = "1.1"
+# Reads the translations, the same way Slint does.
+rspolib = "0.1"
+slint-build = "1.19"
+winresource = { version = "0.1.34", default-features = false }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+# Otherwise the program contains the paths of the sources, and with them the name of the user.
+trim-paths = "object"
+
+# The libraries are for the settings window, where size matters more than speed.
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.release.package.tinyasr]
+opt-level = 3
+
+# Recognition is unusably slow without optimization, also in debug builds.
+[profile.dev.package.tinyasr]
+opt-level = 3

@@ -1,0 +1,15 @@
+{
+  "strip": {"program": "Mail", "language": "English"},
+  "message": {
+    "title": "New message",
+    "to": ["To", "Maria"],
+    "subject": ["Subject", "Friday meeting"],
+    "text": "Hi Maria, let’s move Friday’s meeting to three o’clock. I’ll send the slides tonight."
+  },
+  "words": ["Capscribe", "Kubernetes", "Dr. Novak", "PostgreSQL"],
+  "replacements": [
+    {"said": "colon", "written": ":"},
+    {"said": "new line", "written": "\n"},
+    {"said": "my email", "written": "anna@example.com"}
+  ]
+}
