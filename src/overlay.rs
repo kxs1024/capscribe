@@ -14,6 +14,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 use crate::canvas::{Align, Canvas, Color, Rect};
+use crate::dictation::MAX_RECORDING;
 use crate::texts;
 
 /// Loudness bars, 40 ms each. So many fit next to a short name.
@@ -89,15 +90,17 @@ const PULSE_TIME: f32 = 1.6;
 /// The size of the halo and how opaque it is, from 0 to 1, when the dot is at its largest.
 const HALO: f32 = 25.0;
 const HALO_STRENGTH: f32 = 0.33;
-/// The ring that takes the place of the dot during the recognition. A part of it, in degrees, is bright and goes round in
-/// so many seconds.
-const RING: f32 = 15.0;
-const RING_WIDTH: f32 = 2.6;
+/// The ring around the halo. During the recording it shows how much time is left, in another color for the last seconds.
+const RING: f32 = 31.0;
+const RING_WIDTH: f32 = 2.2;
+const LAST_TIME: Duration = Duration::from_secs(10);
+/// During the recognition there is no dot in it. A part of it, in degrees, is bright and goes round in so many seconds.
 const RING_PART: f32 = 100.0;
 const RING_TIME: f32 = 0.9;
-/// From the left edge to the middle of the dot, and to the text.
+/// From the left edge to the middle of the dot, to the text of a message, and to the name next to the ring.
 const DOT_PLACE: f32 = 30.0;
 const TEXT_PLACE: f32 = 44.0;
+const NAME_PLACE: f32 = 49.0;
 
 const NAME_SIZE: f32 = 17.5;
 const SMALL_SIZE: f32 = 15.0;
@@ -106,7 +109,7 @@ const LABEL_SIZE: f32 = 15.5;
 /// The size of the strip during the recording and the recognition, whatever is on it. A message has its own size.
 const WIDTH: f32 = 572.0;
 const HEIGHT: f32 = 62.0;
-const NAME_MAX_WIDTH: f32 = 182.0;
+const NAME_MAX_WIDTH: f32 = 177.0;
 /// Between the name and the bars.
 const NAME_GAP: f32 = 14.0;
 /// From one bar to the next.
@@ -218,6 +221,9 @@ fn draw(view: &View, scale: f32) -> Option<Canvas> {
         View::Recording(source, outcome) => {
             let (canvas, left) = draw_source(source, scale)?;
             draw_pulse(&canvas, source.time);
+            let rest = MAX_RECORDING.saturating_sub(source.time);
+            let color = if rest > LAST_TIME { QUIET } else { WARNING };
+            draw_ring(&canvas, 0.0, 360.0 * rest.div_duration_f32(MAX_RECORDING), color);
             let mut right = MARGIN + WIDTH - 18.0;
             let middle = MARGIN + HEIGHT / 2.0;
             let mut label = |text, size, padding: f32, radius, (color, background)| {
@@ -238,7 +244,8 @@ fn draw(view: &View, scale: f32) -> Option<Canvas> {
         }
         View::Recognizing(source) => {
             let (canvas, left) = draw_source(source, scale)?;
-            draw_ring(&canvas, source.time);
+            // Shows that the program is busy with the speech.
+            draw_ring(&canvas, 360.0 * (source.time.as_secs_f32() / RING_TIME).fract(), RING_PART, SOUND);
             let text = texts::recognizing();
             let width = measure(text, MORE_SIZE, scale)?.0;
             let x = MARGIN + WIDTH - 24.0 - width;
@@ -287,12 +294,11 @@ fn draw_pulse(canvas: &Canvas, time: Duration) {
     canvas.dot(x, y, small + (large - small) * size, BAD);
 }
 
-/// Shows that the program is busy with the speech.
-fn draw_ring(canvas: &Canvas, time: Duration) {
+/// Only `part` of it has the color. Both angles are in degrees, clockwise, and `start` is from the top.
+fn draw_ring(canvas: &Canvas, start: f32, part: f32, color: Color) {
     let middle = (MARGIN + DOT_PLACE, MARGIN + HEIGHT / 2.0);
-    let start = 360.0 * (time.as_secs_f32() / RING_TIME).fract();
     canvas.arc(middle, RING, RING_WIDTH, 0.0, 360.0, EDGE);
-    canvas.arc(middle, RING, RING_WIDTH, start, RING_PART, SOUND);
+    canvas.arc(middle, RING, RING_WIDTH, start - 90.0, part, color);
 }
 
 /// The text on the left, which stays the same from the recording to the end. Also returns where the bars begin.
@@ -301,14 +307,14 @@ fn draw_source(source: &Source, scale: f32) -> Option<(Canvas, f32)> {
     let language_size = if source.app.is_empty() { NAME_SIZE } else { SMALL_SIZE };
     let width = measure(source.app, NAME_SIZE, scale)?.0.max(measure(source.language, language_size, scale)?.0);
     let width = width.min(NAME_MAX_WIDTH);
-    let line = |y, height| Rect { x: MARGIN + TEXT_PLACE, y: MARGIN + y, width, height };
+    let line = |y, height| Rect { x: MARGIN + NAME_PLACE, y: MARGIN + y, width, height };
     if source.app.is_empty() {
         canvas.text(source.language, language_size, line(0.0, HEIGHT), Align::Left, TEXT);
     } else {
         canvas.text(source.app, NAME_SIZE, line(5.0, 27.0), Align::Left, TEXT);
         canvas.text(source.language, language_size, line(30.0, 25.0), Align::Left, QUIET);
     }
-    Some((canvas, MARGIN + TEXT_PLACE + width + NAME_GAP))
+    Some((canvas, MARGIN + NAME_PLACE + width + NAME_GAP))
 }
 
 /// As many of the last ones as fit.
@@ -343,7 +349,7 @@ mod tests {
     #[test]
     fn short_texts_fit_in_every_language() {
         // With at least a third of a second of the sound.
-        let room = WIDTH - TEXT_PLACE - NAME_MAX_WIDTH - NAME_GAP - 9.0 * STEP;
+        let room = WIDTH - NAME_PLACE - NAME_MAX_WIDTH - NAME_GAP - 9.0 * STEP;
         for (number, language) in LANGUAGES.iter().enumerate() {
             language::select(number);
             let key = measure(CANCEL_KEY, SMALL_SIZE, 1.0).unwrap().0;

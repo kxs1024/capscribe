@@ -48,7 +48,7 @@ use crate::worker::{self, Command, Event};
 /// The microphone starts before the press counts as a hold, to lose less of the first word.
 /// Ordinary taps are shorter, so they do not touch it.
 const MIC_AFTER: Duration = Duration::from_millis(100);
-const MAX_RECORDING: Duration = Duration::from_secs(60);
+pub const MAX_RECORDING: Duration = Duration::from_secs(60);
 /// How long to wait for the user to release Shift, Ctrl, Alt and Win or to close a menu before typing.
 const BUSY_WAIT: Duration = Duration::from_secs(5);
 /// How long to wait for the browser. Longer than it may search for, in case it hangs.

@@ -18,6 +18,7 @@ fn main() {
     let source = |app| Source { app, language: "Русский", bars: &bars, time: Duration::from_millis(700) };
     let recording = |app, outcome| View::Recording(source(app), outcome);
     let app = "Telegram";
+    let late = || Source { time: Duration::from_secs(52), ..source(app) };
     let long_name = "Очень длинное имя программы без сокращений";
     for (number, language) in LANGUAGES.iter().enumerate() {
         language::select(number);
@@ -29,6 +30,7 @@ fn main() {
         let views = [
             ("ready", View::Message(Tone::Good, ready)),
             ("recording", recording(app, Outcome::Type)),
+            ("last-seconds", View::Recording(late(), Outcome::Type)),
             ("with-enter", recording(app, Outcome::TypeAndEnter)),
             ("no-input", recording(app, Outcome::Keep)),
             ("checking", recording("browser", Outcome::Checking)),
